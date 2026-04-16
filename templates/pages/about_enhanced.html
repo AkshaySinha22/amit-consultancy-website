@@ -1,0 +1,241 @@
+{% extends "base_simple.html" %}
+
+{% block title %}About Us - Amit Consultancy{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+    <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-5xl font-bold text-gray-900 mb-6">
+            About <span class="text-blue-600">Amit Consultancy</span>
+        </h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            For over 15 years, we've been connecting exceptional talent with outstanding opportunities.
+        </p>
+    </div>
+</section>
+
+<!-- Company Overview -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">Who We Are</h2>
+                <p class="text-lg text-gray-600 mb-4 leading-relaxed">
+                    Amit Consultancy is a leading HR consulting and recruitment firm based in Mumbai, India. 
+                    Since 2008, we have been helping organizations find the right talent and professionals 
+                    discover their dream careers.
+                </p>
+                <p class="text-lg text-gray-600 mb-4 leading-relaxed">
+                    Our team of experienced recruiters specializes in IT, Non-IT, and Executive placements 
+                    across diverse industries. We take pride in our personalized approach and commitment to 
+                    understanding the unique needs of both our clients and candidates.
+                </p>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    With a success rate of 95% and over 10,000 successful placements, we have established 
+                    ourselves as a trusted partner for recruitment solutions in India.
+                </p>
+            </div>
+
+            <div>
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&h=500&fit=crop"
+                     alt="Our team"
+                     class="rounded-2xl shadow-2xl w-full">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-10 rounded-2xl shadow-lg border-2 border-blue-100">
+                <div class="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="target" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Our Mission</h3>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    To empower organizations and professionals by delivering exceptional recruitment and HR solutions 
+                    that create lasting value. We are committed to understanding unique needs and fostering meaningful 
+                    connections that drive success.
+                </p>
+            </div>
+
+            <div class="bg-white p-10 rounded-2xl shadow-lg border-2 border-purple-100">
+                <div class="w-14 h-14 bg-purple-600 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="lightbulb" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Our Vision</h3>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    To be recognized as India's most trusted and innovative HR consultancy, setting industry standards 
+                    for excellence in recruitment and talent management. We envision a future where every professional 
+                    finds their ideal opportunity.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Core Values</h2>
+            <p class="text-xl text-gray-600">The principles that guide everything we do</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% set values = [
+                {'icon': 'heart', 'title': 'Integrity', 'desc': 'Conducting business with the highest ethical standards and transparency.', 'color': 'blue'},
+                {'icon': 'star', 'title': 'Excellence', 'desc': 'Striving for exceptional quality in every placement and interaction.', 'color': 'green'},
+                {'icon': 'users', 'title': 'Collaboration', 'desc': 'Working as partners to achieve shared success and mutual growth.', 'color': 'purple'},
+                {'icon': 'zap', 'title': 'Innovation', 'desc': 'Continuously evolving our strategies to deliver superior results.', 'color': 'orange'}
+            ] %}
+            {% for value in values %}
+            <div class="text-center p-6 bg-{{ value.color }}-50 rounded-2xl hover:shadow-lg transition-shadow">
+                <div class="w-16 h-16 bg-{{ value.color }}-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="{{ value.icon }}" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ value.title }}</h3>
+                <p class="text-gray-600">{{ value.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Journey Timeline -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Journey</h2>
+            <p class="text-xl text-gray-600">Milestones that shaped our success story</p>
+        </div>
+
+        <div class="relative">
+            <!-- Timeline Line -->
+            <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-blue-200 hidden md:block"></div>
+
+            <!-- Timeline Items -->
+            <div class="space-y-12">
+                {% set milestones = [
+                    {'year': '2008', 'event': 'Founded Amit Consultancy with a vision to transform recruitment'},
+                    {'year': '2012', 'event': 'Expanded services to executive search and HR consulting'},
+                    {'year': '2016', 'event': 'Achieved milestone of 5,000+ successful placements'},
+                    {'year': '2020', 'event': 'Launched contract staffing and payroll services division'},
+                    {'year': '2024', 'event': 'Celebrating 15+ years with 10,000+ placements and 500+ clients'}
+                ] %}
+                
+                {% for milestone in milestones %}
+                <div class="flex flex-col md:flex-row items-center {{ 'md:flex-row' if loop.index % 2 == 1 else 'md:flex-row-reverse' }}">
+                    <div class="md:w-5/12 {{ 'md:text-right md:pr-8' if loop.index % 2 == 1 else 'md:text-left md:pl-8' }}">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">{{ milestone.year }}</div>
+                            <p class="text-gray-700 leading-relaxed">{{ milestone.event }}</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/12 flex justify-center my-4 md:my-0">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                    </div>
+                    <div class="md:w-5/12"></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership Team -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Leadership Team</h2>
+            <p class="text-xl text-gray-600">Meet the experts driving our vision forward</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            {% set leaders = [
+                {
+                    'name': 'Amit Sharma',
+                    'position': 'Founder & CEO',
+                    'image': 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop',
+                    'bio': 'With over 20 years of experience in HR and recruitment, Amit founded the consultancy to revolutionize talent acquisition in India.'
+                },
+                {
+                    'name': 'Priya Malhotra',
+                    'position': 'Director - Executive Search',
+                    'image': 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop',
+                    'bio': 'Priya leads our executive search practice with 15 years of experience in C-suite recruitment and strategic leadership.'
+                },
+                {
+                    'name': 'Rahul Verma',
+                    'position': 'Head - IT Recruitment',
+                    'image': 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop',
+                    'bio': 'Rahul specializes in technology recruitment, connecting top tech talent with innovative companies globally.'
+                }
+            ] %}
+            
+            {% for leader in leaders %}
+            <div class="bg-white border-2 border-gray-100 hover:border-blue-100 hover:shadow-xl transition-all rounded-2xl overflow-hidden group">
+                <div class="relative h-80 overflow-hidden">
+                    <img src="{{ leader.image }}" alt="{{ leader.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent opacity-70"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">{{ leader.name }}</h3>
+                        <p class="text-blue-300 font-medium">{{ leader.position }}</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 leading-relaxed">{{ leader.bio }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Company Stats -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4">Our Impact in Numbers</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="text-5xl font-bold mb-2">15+</div>
+                <div class="text-blue-100 text-lg">Years Experience</div>
+            </div>
+            <div class="text-center">
+                <div class="text-5xl font-bold mb-2">10K+</div>
+                <div class="text-blue-100 text-lg">Successful Placements</div>
+            </div>
+            <div class="text-center">
+                <div class="text-5xl font-bold mb-2">500+</div>
+                <div class="text-blue-100 text-lg">Client Companies</div>
+            </div>
+            <div class="text-center">
+                <div class="text-5xl font-bold mb-2">95%</div>
+                <div class="text-blue-100 text-lg">Success Rate</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-6">Let's Work Together</h2>
+        <p class="text-xl text-gray-600 mb-8">
+            Ready to partner with India's leading HR consultancy?
+        </p>
+        <a href="/contact" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-lg px-10 py-4 rounded-lg shadow-lg font-semibold transition-all">
+            Get In Touch
+            <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+        </a>
+    </div>
+</section>
+
+<script>lucide.createIcons();</script>
+{% endblock %}

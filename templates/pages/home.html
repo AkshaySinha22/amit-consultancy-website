@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Amit Consultancy{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-blue-50/30 -z-10"></div>
+    <div class="absolute top-20 right-0 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-30 -z-10"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-20 -z-10"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="space-y-8 animate-fadeIn">
+                <div class="inline-flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full border border-blue-100">
+                    <i data-lucide="award" class="w-4 h-4 text-blue-600"></i>
+                    <span class="text-sm font-medium text-blue-700">15+ Years of Excellence in Recruitment</span>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+                    Connecting Talent with{' '}
+                    <span class="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                        Opportunity
+                    </span>
+                </h1>
+
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Your trusted partner in recruitment excellence. We match exceptional talent with outstanding 
+                    opportunities across IT, Non-IT, and Executive roles. Transform your hiring experience with 
+                    India's leading HR consultancy.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/employers" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-lg px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 group font-semibold">
+                        Hire Top Talent
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="/jobs" class="inline-flex items-center justify-center border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-lg px-8 py-4 rounded-lg transition-colors font-semibold">
+                        Find Your Dream Job
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200">
+                    <div>
+                        <div class="text-3xl font-bold text-gray-900">10K+</div>
+                        <div class="text-sm text-gray-600 mt-1">Successful Placements</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gray-900">500+</div>
+                        <div class="text-sm text-gray-600 mt-1">Client Companies</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gray-900">95%</div>
+                        <div class="text-sm text-gray-600 mt-1">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="relative">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                    <img
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop"
+                        alt="Professional team meeting"
+                        class="w-full h-[600px] object-cover"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/30 to-transparent"></div>
+                </div>
+
+                <!-- Floating Cards -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900">98%</div>
+                            <div class="text-sm text-gray-600">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -top-6 -right-6 bg-white p-6 rounded-xl shadow-xl">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900">200+</div>
+                            <div class="text-sm text-gray-600">Active Openings</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Client Logos -->
+<section class="py-12 bg-white border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-gray-600 font-medium mb-8">Trusted by Leading Organizations</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
+            {% for i in range(6) %}
+            <div class="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity">
+                <div class="text-center text-gray-500 font-semibold">Client {{ i + 1 }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-gray-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Comprehensive recruitment and HR solutions tailored to your business needs
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% set services = [
+                {'icon': 'code-2', 'title': 'IT & Tech Recruitment', 'desc': 'Specialized recruitment services for software developers, data scientists, cloud engineers, and IT professionals.'},
+                {'icon': 'users', 'title': 'Executive Search', 'desc': 'Strategic leadership hiring for C-suite and senior management positions.'},
+                {'icon': 'clock', 'title': 'Contract Staffing', 'desc': 'Flexible staffing solutions for temporary, contract, and project-based hiring needs.'},
+                {'icon': 'file-text', 'title': 'HR Consulting', 'desc': 'Comprehensive HR advisory services including policy development and compliance.'},
+                {'icon': 'briefcase', 'title': 'Non-IT Recruitment', 'desc': 'End-to-end recruitment for diverse sectors including finance, marketing, and operations.'},
+                {'icon': 'dollar-sign', 'title': 'Payroll Services', 'desc': 'Complete payroll management solutions ensuring accuracy and compliance.'}
+            ] %}
+            
+            {% for service in services %}
+            <div class="group bg-white hover:shadow-xl transition-all duration-300 border-2 hover:border-blue-100 rounded-lg p-8">
+                <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors duration-300">
+                    <i data-lucide="{{ service.icon }}" class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors duration-300"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ service.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ service.desc }}</p>
+                <a href="/services" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 group-hover:gap-2 transition-all">
+                    Learn More <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="/services" class="inline-flex items-center px-6 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg font-semibold transition-colors">
+                View All Services
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Why Choose Amit Consultancy</h2>
+            <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                We deliver exceptional results through expertise, dedication, and innovation
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% set features = [
+                {'icon': 'award', 'title': '15+ Years Experience', 'desc': 'Proven track record of successful placements across diverse industries.'},
+                {'icon': 'trending-up', 'title': '10,000+ Placements', 'desc': 'Successfully connected thousands of talented professionals with leading organizations.'},
+                {'icon': 'building-2', 'title': '500+ Client Companies', 'desc': 'Trusted by startups to Fortune 500 companies.'},
+                {'icon': 'target', 'title': '95% Success Rate', 'desc': 'Industry-leading success rate in candidate placement.'}
+            ] %}
+            
+            {% for feature in features %}
+            <div class="text-center">
+                <div class="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6 border border-white/20">
+                    <i data-lucide="{{ feature.icon }}" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">{{ feature.title }}</h3>
+                <p class="text-blue-100">{{ feature.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-5xl mx-auto">
+        <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl p-12 text-center text-white shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-4xl font-bold mb-4">Ready to Find Your Perfect Match?</h2>
+                <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                    Whether you're looking for exceptional talent or your next career opportunity, we're here to help.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/employers" class="inline-flex items-center justify-center bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-4 rounded-lg font-semibold transition-colors">
+                        Hire Top Talent Today
+                    </a>
+                    <a href="/jobs" class="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-4 rounded-lg font-semibold transition-colors">
+                        Explore Job Opportunities
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    lucide.createIcons();
+</script>
+{% endblock %}

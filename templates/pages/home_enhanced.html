@@ -1,0 +1,210 @@
+{% extends "base_simple.html" %}
+
+{% block title %}Home - Amit Consultancy{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative pt-20 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-blue-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-blue-100 px-4 py-2 rounded-full">
+                    <i data-lucide="award" class="w-4 h-4 text-blue-600"></i>
+                    <span class="text-sm font-medium text-blue-700">15+ Years of Excellence</span>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+                    Connecting Talent with 
+                    <span class="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                        Opportunity
+                    </span>
+                </h1>
+
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Your trusted partner in recruitment excellence. We match exceptional talent with outstanding 
+                    opportunities across IT, Non-IT, and Executive roles.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/contact" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-lg px-8 py-4 rounded-lg shadow-lg font-semibold transition-all">
+                        Get Started
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="/about" class="inline-flex items-center justify-center border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-lg px-8 py-4 rounded-lg font-semibold transition-all">
+                        Learn More
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200">
+                    <div>
+                        <div class="text-3xl font-bold text-gray-900">10K+</div>
+                        <div class="text-sm text-gray-600">Placements</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gray-900">500+</div>
+                        <div class="text-sm text-gray-600">Clients</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gray-900">95%</div>
+                        <div class="text-sm text-gray-600">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop"
+                     alt="Team meeting"
+                     class="rounded-2xl shadow-2xl w-full h-[500px] object-cover">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Client Logos Section -->
+<section class="py-12 bg-white border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-gray-600 font-medium mb-8">Trusted by Leading Organizations</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+            {% set client_logos = [
+                {'name': 'TechCorp', 'color': 'blue'},
+                {'name': 'GlobalSol', 'color': 'purple'},
+                {'name': 'InnoLabs', 'color': 'green'},
+                {'name': 'DigiVent', 'color': 'orange'},
+                {'name': 'FutureTech', 'color': 'indigo'},
+                {'name': 'SmartSys', 'color': 'pink'}
+            ] %}
+            {% for client in client_logos %}
+            <div class="flex items-center justify-center p-4 bg-gray-50 rounded-lg hover:bg-{{ client.color }}-50 transition-colors group">
+                <span class="text-lg font-bold text-gray-400 group-hover:text-{{ client.color }}-600 transition-colors">{{ client.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <p class="text-xl text-gray-600">Comprehensive HR solutions tailored to your needs</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            {% set services = [
+                {'icon': 'code-2', 'title': 'IT Recruitment', 'desc': 'Specialized recruitment for software developers, engineers, and tech professionals.', 'color': 'blue'},
+                {'icon': 'users', 'title': 'Executive Search', 'desc': 'Strategic leadership hiring for C-suite and senior management positions.', 'color': 'purple'},
+                {'icon': 'briefcase', 'title': 'HR Consulting', 'desc': 'Comprehensive HR advisory services and policy development.', 'color': 'green'}
+            ] %}
+            {% for service in services %}
+            <div class="p-8 bg-{{ service.color }}-50 rounded-2xl hover:shadow-xl transition-shadow group">
+                <div class="w-14 h-14 bg-{{ service.color }}-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i data-lucide="{{ service.icon }}" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ service.title }}</h3>
+                <p class="text-gray-600">{{ service.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Client Success Stories</h2>
+            <p class="text-xl text-gray-600">Hear from the companies we've helped succeed</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            {% set testimonials = [
+                {
+                    'name': 'Rajesh Kumar',
+                    'position': 'CTO, TechVision Solutions',
+                    'image': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop',
+                    'text': 'Amit Consultancy helped us find exceptional talent for our tech team. Their understanding of our requirements was impressive.',
+                    'rating': 5
+                },
+                {
+                    'name': 'Priya Sharma',
+                    'position': 'HR Director, Global Enterprises',
+                    'image': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop',
+                    'text': 'Working with Amit Consultancy has been a game-changer. They consistently deliver quality candidates.',
+                    'rating': 5
+                },
+                {
+                    'name': 'Arjun Mehta',
+                    'position': 'Founder, StartupHub India',
+                    'image': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop',
+                    'text': 'Finding the right talent quickly was crucial. Amit Consultancy delivered exceptional candidates within days.',
+                    'rating': 5
+                }
+            ] %}
+            
+            {% for testimonial in testimonials %}
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+                <div class="flex items-center mb-4">
+                    {% for i in range(testimonial.rating) %}
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    {% endfor %}
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed italic">"{{ testimonial.text }}"</p>
+                <div class="flex items-center space-x-4">
+                    <img src="{{ testimonial.image }}" alt="{{ testimonial.name }}" class="w-14 h-14 rounded-full object-cover">
+                    <div>
+                        <div class="font-bold text-gray-900">{{ testimonial.name }}</div>
+                        <div class="text-sm text-gray-600">{{ testimonial.position }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Why Choose Us</h2>
+            <p class="text-xl text-blue-100">Excellence in every placement</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-8">
+            {% set stats = [
+                {'icon': 'award', 'value': '15+', 'label': 'Years Experience'},
+                {'icon': 'trending-up', 'value': '10,000+', 'label': 'Successful Placements'},
+                {'icon': 'building-2', 'value': '500+', 'label': 'Happy Clients'},
+                {'icon': 'target', 'value': '95%', 'label': 'Success Rate'}
+            ] %}
+            {% for stat in stats %}
+            <div class="text-center">
+                <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="{{ stat.icon }}" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-3xl font-bold mb-2">{{ stat.value }}</h3>
+                <p class="text-blue-100">{{ stat.label }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-6">Ready to Get Started?</h2>
+        <p class="text-xl text-gray-600 mb-8">
+            Let's discuss how we can help you find the perfect talent or opportunity.
+        </p>
+        <a href="/contact" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-lg px-10 py-4 rounded-lg shadow-lg font-semibold transition-all">
+            Contact Us Today
+            <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+        </a>
+    </div>
+</section>
+
+<script>lucide.createIcons();</script>
+{% endblock %}
